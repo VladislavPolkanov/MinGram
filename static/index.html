@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>MinGram — веб-мессенджер</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <div id="auth" class="auth-container">
+        <h2>MinGram</h2>
+        <input type="text" id="login" placeholder="Логин">
+        <input type="password" id="password" placeholder="Пароль">
+        <button id="loginBtn">Войти</button>
+        <button id="registerBtn">Регистрация</button>
+        <div id="authError" class="error"></div>
+    </div>
+
+    <div id="app" class="app hidden">
+        <div class="sidebar">
+            <div class="user-info">
+                <span id="userName"></span>
+                <button id="profileBtn">⚙️</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск сообщений...">
+            </div>
+            <div class="chats-list" id="chatsList"></div>
+            <div class="contacts-section">
+                <h4>Контакты</h4>
+                <div id="contactsList"></div>
+                <button id="addContactBtn">+ Добавить контакт</button>
+                <button id="createGroupBtn" style="margin-top:10px; width:100%;">+ Создать группу</button>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-header" id="chatHeader">
+                <span id="chatName">Выберите чат</span>
+                <span id="typingIndicator" class="typing"></span>
+                <button id="deleteChatBtn" style="margin-left: auto; display: none;">🗑 Удалить чат</button>
+                <button id="groupSettingsBtn" style="display: none;">👥 Управление</button>
+            </div>
+            <div class="messages" id="messages"></div>
+            <div class="message-input">
+                <input type="text" id="messageText" placeholder="Введите сообщение...">
+                <button id="sendBtn">Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Редактировать профиль</h3>
+            <input type="text" id="profileName" placeholder="Имя">
+            <input type="password" id="profilePassword" placeholder="Новый пароль (необязательно)">
+            <button id="saveProfile">Сохранить</button>
+        </div>
+    </div>
+</body>
+</html>
